@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prediction Result</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); min-height: 100vh; font-family: 'Segoe UI', sans-serif; }
+    .card { border: none; border-radius: 20px; box-shadow: 0 30px 80px rgba(0,0,0,0.4); }
+    .score-ring {
+      width: 180px; height: 180px; border-radius: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      margin: 0 auto; color: white; box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+    .score-number { font-size: 3.2rem; font-weight: 800; line-height: 1; }
+    .score-grade  { font-size: 1.3rem; font-weight: 700; opacity: 0.92; }
+    .detail-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.6rem 1rem; border-radius: 10px; background: #f8f9fa; margin-bottom: 8px;
+    }
+    .detail-icon { font-size: 1.1rem; margin-right: 8px; }
+    .btn-back { border-radius: 10px; padding: 0.6rem 2.2rem; font-weight: 600; }
+  </style>
+</head>
+<body class="d-flex align-items-center py-5">
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-5 col-lg-4">
+      <div class="card">
+        <div class="card-body p-4 p-md-5 text-center">
+
+          <h5 class="text-muted mb-4" style="letter-spacing:0.06em; font-size:0.85rem;">PREDICTED TOTAL SCORE</h5>
+
+          <div class="score-ring mb-4" style="background: {{ color }};">
+            <div class="score-number">{{ score }}</div>
+            <div class="score-grade">Grade {{ grade }}</div>
+          </div>
+
+          <p class="text-muted mb-4 small">
+            Predicted by a Random Forest model trained on <strong>200,000</strong> student records
+            from a dataset of <strong>1,000,000</strong>.
+          </p>
+
+          <hr class="my-3" />
+          <h6 class="fw-bold text-start mb-3">Input Profile</h6>
+
+          <div class="detail-row">
+            <span class="text-muted"><span class="detail-icon">&#128214;</span>Weekly Study Hours</span>
+            <strong>{{ study_time }} hrs</strong>
+          </div>
+          <div class="detail-row">
+            <span class="text-muted"><span class="detail-icon">&#9989;</span>Attendance</span>
+            <strong>{{ attendance }}%</strong>
+          </div>
+          <div class="detail-row">
+            <span class="text-muted"><span class="detail-icon">&#128483;</span>Class Participation</span>
+            <strong>{{ participation }} / 10</strong>
+          </div>
+
+          <a href="/" class="btn btn-outline-secondary btn-back mt-4">&#8592; Try Another</a>
+        </div>
+
+        <div class="card-footer text-center text-muted small py-3 bg-white" style="border-radius:0 0 20px 20px;">
+          Task 8 + 9 &bull; kaggle: nabeelqureshitiii/student-performance-dataset
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
